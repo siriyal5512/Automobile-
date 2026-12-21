@@ -1,381 +1,227 @@
-: center;<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#071b12">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b12">
+<title>ANK AutoMind AI | Automotive Intelligence</title>
 
-    <title>ANK AutoMind AI | Automotive Diagnostics</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --green: #20d879;
-            --dark: #071b12;
-            --card: #10271c;
-            --text: #f0fff5;
-            --muted: #a5b9ac;
-            --brown: #8b5a2b;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--dark);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        header {
-            background: #0b2116;
-            border-bottom: 1px solid #244532;
-            padding: 18px 5%;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .navbar {
-            max-width: 1100px;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo {
-            width: 52px;
-            height: 52px;
-            border: 2px solid var(--green);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 19px;
-            font-weight: bold;
-            color: var(--green);
-            letter-spacing: 1px;
-        }
-
-        .brand h1 {
-            font-size: 18px;
-            line-height: 1.3;
-        }
-
-        .brand p {
-            font-size: 11px;
-            color: var(--green);
-            letter-spacing: 2px;
-        }
-
-        nav {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-        nav a:hover {
-            color: var(--green);
-        }
-
-        .hero {
-            padding: 75px 5% 65px;
-            text-align: center;
-            background:
-                radial-gradient(
-                    circle at top,
-                    #17472c 0%,
-                    #071b12 65%
-                );
-        }
-
-        .badge {
-            display: inline-block;
-            color: var(--green);
-            border: 1px solid #286644;
-            padding: 6px 14px;
-            border-radius: 30px;
-            font-size: 12px;
-            margin-bottom: 20px;
-        }
-
-        .hero h2 {
-            font-size: clamp(30px, 6vw, 52px);
-            line-height: 1.15;
-            margin-bottom: 20px;
-        }
-
-        .hero h2 span {
-            color: var(--green);
-        }
-
-        .hero p {
-            max-width: 650px;
-            margin: 0 auto 28px;
-            color: var(--muted);
-        }
-
-        .button {
-            display: inline-block;
-            padding: 12px 22px;
-            border: none;
-            border-radius: 8px;
-            background: var(--green);
-            color: #062012;
-            font-size: 14px;
-            font-weight: bold;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .button:hover {
-            opacity: 0.85;
-        }
-
-        .button-secondary {
-            background: transparent;
-            color: var(--green);
-            border: 1px solid var(--green);
-            margin-left: 8px;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 55px 5%;
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .section-heading h2 {
-            font-size: 27px;
-            margin-bottom: 8px;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(240px, 1fr)
-            );
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid #244532;
-            padding: 25px;
-            border-radius: 14px;
-        }
-
-        .card h3 {
-            margin-bottom: 12px;
-            font-size: 18px;
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .icon {
-            font-size: 30px;
-            margin-bottom: 15px;
-        }
-
-        .tool-section {
-            background: #0a2015;
-            border-top: 1px solid #193b28;
-            border-bottom: 1px solid #193b28;
-        }
-
-        .form-card {
-            max-width: 760px;
-            margin: auto;
-            background: var(--card);
-            border: 1px solid #244532;
-            padding: 25px;
-            border-radius: 14px;
-        }
-
-        label {
-            display: block;
-            margin: 15px 0 7px;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-            padding: 13px;
-            border-radius: 8px;
-            border: 1px solid #355341;
-            background: #091b11;
-            color: white;
-            font-size: 14px;
-            outline: none;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            border-color: var(--green);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .full-button {
-            width: 100%;
-            margin-top: 20px;
-        }
-
-        .result {
-            display: none;
-            margin-top: 22px;
-            padding: 20px;
-            background: #091b11;
-            border: 1px solid var(--green);
-            border-radius: 10px;
-        }
-
-        .result h3 {
-            color: var(--green);
-            margin-bottom: 12px;
-        }
-
-        .result p,
-        .result li {
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .result ul {
-            padding-left: 20px;
-        }
-
-        .notice {
-            margin-top: 20px;
-            padding: 15px;
-            border-left: 4px solid #e7b04b;
-            background: #292416;
-            color: #f7e7bd;
-            font-size: 13px;
-            border-radius: 5px;
-        }
-
-        .code-result {
-            max-width: 760px;
-            margin: 25px auto 0;
-        }
-
-        .code-result .card {
-            margin-bottom: 12px;
-        }
-
-        .code-result h3 {
-            color: var(--green);
-        }
-
-        .tips-list {
-            padding-left: 20px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .tips-list li {
-            margin-bottom: 12px;
-        }
-
-        .about-box {
-            max-width: 800px;
-            margin: auto;
-            text-align: center;
- color: var(--muted);
-}
-
-.about-box strong {
-    color: var(--green);
-}
-
-footer {
-    padding: 30px 5%;
-    text-align: center;
-    background: #05130b;
-    border-top: 1px solid #244532;
-}
-
-footer h3 {
-    color: var(--green);
-    margin-bottom: 8px;
-}
-
-footer p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 5px;
-}
-
-.footer-stars {
-    color: var(--brown);
-    letter-spacing: 8px;
-    margin-bottom: 10px;
-}
-
-@media (max-width: 650px) {
-    .navbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    nav {
-        gap: 12px;
-    }
-
-    .hero {
-        padding-top: 55px;
-    }
-
-    .container {
-        padding-top: 40px;
-        padding-bottom: 40px;
-    }
-}</style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#20d879;--dark:#071b12;--card:#10271c;--text:#f0fff5;--muted:#a5b9ac}
+body{font-family:Arial,sans-serif;background:var(--dark);color:var(--text);line-height:1.6}
+header{background:#0b2116;padding:18px 5%;border-bottom:1px solid #244532;position:sticky;top:0}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:bold;color:var(--green)}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{text-align:center;padding:75px 5%;background:radial-gradient(circle at top,#17472c,#071b12 70%)}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:15px 0}
+.hero span{color:var(--green)}
+.hero p{color:var(--muted);max-width:650px;margin:15px auto 25px}
+.button{display:inline-block;background:var(--green);color:#062012;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.container{max-width:1100px;margin:auto;padding:55px 5%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:28px}
+.heading p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid #244532;padding:25px;border-radius:14px}
+.card h3{color:var(--green);margin-bottom:12px}
+.card p{color:var(--muted);font-size:14px}
+.icon{font-size:32px;margin-bottom:12px}
+.tool{background:#0a2015;border-top:1px solid #193b28;border-bottom:1px solid #193b28}
+.form-card{max-width:750px;margin:auto;background:var(--card);padding:25px;border-radius:14px;border:1px solid #244532}
+label{display:block;margin:15px 0 7px;font-weight:bold;font-size:14px}
+input,select,textarea{width:100%;padding:13px;background:#091b11;color:white;border:1px solid #355341;border-radius:8px;font-size:15px}
+textarea{min-height:110px}
+.full{width:100%;margin-top:20px}
+.result{display:none;margin-top:22px;padding:20px;border:1px solid var(--green);border-radius:10px;background:#091b11}
+.result h3{color:var(--green);margin-bottom:10px}
+.result p{margin-bottom:10px}
+.about{text-align:center;max-width:750px;margin:auto;color:var(--muted)}
+footer{text-align:center;padding:30px;background:#05130b;border-top:1px solid #244532}
+footer h3{color:var(--green)}
+footer p{color:var(--muted);font-size:13px;margin-top:8px}
+@media(max-width:600px){nav{flex-direction:column;align-items:flex-start}.hero{padding-top:55px}}
+</style>
 </head>
 
 <body>
 
-    <h1>ANK AutoMind AI</h1>
-    <p>Your Intelligent Automotive Assistant</p>
+<header>
+<nav>
+<div class="logo">ANK AutoMind AI</div>
+<div>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#diagnostics">Diagnostics</a>
+<a href="#about">About</a>
+</div>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Your Intelligent <span>Automotive Assistant</span></h1>
+<p>Welcome to ANK AutoMind AI. Explore automotive diagnostics, understand vehicle problems and discover practical maintenance guidance.</p>
+<a href="#diagnostics" class="button">Start Diagnosis</a>
+</section>
+
+<section class="container" id="services">
+<div class="heading">
+<h2>Our Automotive Services</h2>
+<p>Smart automotive knowledge at your fingertips.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="icon">🔧</div>
+<h3>Engine Diagnostics</h3>
+<p>Explore common engine problems, warning signs and possible causes.</p>
+</div>
+<div class="card">
+<div class="icon">🚗</div>
+<h3>Vehicle Troubleshooting</h3>
+<p>Understand common vehicle faults and practical inspection steps.</p>
+</div>
+<div class="card">
+<div class="icon">⚙️</div>
+<h3>Maintenance Guidance</h3>
+<p>Learn about servicing, oil changes, brakes and vehicle maintenance.</p>
+</div>
+</div>
+</section>
+
+<section class="tool" id="diagnostics">
+<div class="container">
+<div class="heading">
+<h2>ANK Smart Diagnostic Assistant</h2>
+<p>Describe your vehicle problem to receive basic troubleshooting guidance.</p>
+</div>
+
+<div class="form-card">
+<label>Vehicle Make</label>
+<input id="make" placeholder="Example: Toyota">
+
+<label>Vehicle Model</label>
+<input id="model" placeholder="Example: Corolla">
+
+<label>Manufacturing Year</label>
+<input id="year" type="number" placeholder="Example: 2008">
+
+<label>Problem Category</label>
+<select id="problem">
+<option value="">Select a problem</option>
+<option value="engine">Engine not starting</option>
+<option value="overheating">Engine overheating</option>
+<option value="battery">Battery problems</option>
+<option value="brakes">Brake problems</option>
+<option value="smoke">Excessive exhaust smoke</option>
+<option value="noise">Unusual engine noise</option>
+<option value="power">Loss of engine power</option>
+</select>
+
+<label>Describe the Symptoms</label>
+<textarea id="details" placeholder="Describe what happens when you start or drive your vehicle..."></textarea>
+
+<button class="button full" onclick="diagnose()">Analyse Vehicle Problem</button>
+
+<div class="result" id="result">
+<h3>Diagnostic Guidance</h3>
+<div id="answer"></div>
+</div>
+
+<p style="font-size:12px;color:#a5b9ac;margin-top:18px">
+Note: This is a basic educational troubleshooting tool, not a professional vehicle diagnostic scanner. Always confirm faults through proper inspection.
+</p>
+</div>
+</div>
+</section>
+
+<section class="container" id="about">
+<div class="heading">
+<h2>About ANK AutoMind AI</h2>
+</div>
+<div class="about">
+<p>ANK AutoMind AI is an automotive technology project designed to make vehicle knowledge, troubleshooting and maintenance guidance more accessible.</p>
+<p style="margin-top:15px">Our vision is to connect automotive knowledge with intelligent technology to help drivers and mechanics understand vehicle problems.</p>
+</div>
+</section>
+
+<footer>
+<h3>ANK AutoMind AI</h3>
+<p>Your Intelligent Automotive Assistant</p>
+<p>Innovation • Automotive Knowledge • Technology</p>
+<p>© 2026 ANK AutoMind AI. All Rights Reserved.</p>
+</footer>
+
+<script>
+function diagnose(){
+const make=document.getElementById("make").value.trim();
+const model=document.getElementById("model").value.trim();
+const year=document.getElementById("year").value.trim();
+const problem=document.getElementById("problem").value;
+const details=document.getElementById("details").value.trim();
+
+if(!make||!model||!problem){
+alert("Please enter your vehicle make, model and problem category.");
+return;
+}
+
+const guidance={
+engine:{
+title:"Engine Not Starting",
+causes:["Weak or discharged battery","Loose battery connections","Starter motor or relay fault","Fuel delivery or ignition problem"],
+action:"Check battery voltage and connections first. If the starter turns normally, further fuel and ignition checks may be needed."
+},
+overheating:{
+title:"Engine Overheating",
+causes:["Low coolant level","Cooling fan not operating","Thermostat fault","Radiator blockage or water pump problem"],
+action:"Stop driving if the engine overheats. Never open a hot radiator cap. Allow the engine to cool before inspection."
+},
+battery:{
+title:"Battery Problems",
+causes:["Weak battery","Alternator charging fault","Loose or corroded terminals","Parasitic electrical drain"],
+action:"Inspect battery terminals and have the battery and charging system tested."
+},
+brakes:{
+title:"Brake Problems",
+causes:["Worn brake pads","Low brake fluid","Hydraulic leak","Air in brake lines"],
+action:"Do not continue driving if braking performance is reduced. Arrange an immediate brake inspection."
+},
+smoke:{
+title:"Excessive Exhaust Smoke",
+causes:["Oil entering combustion chamber","Fuel mixture too rich","Coolant entering cylinders","Normal condensation in some conditions"],
+action:"Observe smoke colour and coolant and oil levels. A professional inspection is recommended."
+},
+noise:{
+title:"Unusual Engine Noise",
+causes:["Low engine oil","Loose belts or components","Worn bearings","Valve train problems"],
+action:"Check engine oil level. Stop the engine if knocking is severe and arrange an inspection."
+},
+power:{
+title:"Loss of Engine Power",
+causes:["Blocked air filter","Fuel delivery restriction","Ignition system fault","Exhaust restriction"],
+action:"Inspect the air filter and check for warning lights. Further engine diagnostics may be required."
+}
+};
+
+const item=guidance[problem];
+let html="<p><strong>Vehicle:</strong> "+make+" "+model+" ("+(year||"Year not supplied")+")</p>";
+html+="<p><strong>Possible causes:</strong></p><ul>";
+
+item.causes.forEach(c=>html+="<li>"+c+"</li>");
+
+html+="</ul><p><strong>Recommended checks:</strong> "+item.action+"</p>";
+
+if(details){
+html+="<p><strong>Additional symptoms:</strong> "+details.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+"</p>";
+}
+
+html+="<p><strong>Important:</strong> These are possible causes, not a confirmed diagnosis.</p>";
+
+document.getElementById("answer").innerHTML=html;
+document.getElementById("result").style.display="block";
+}
+</script>
 
 </body>
 </html>
