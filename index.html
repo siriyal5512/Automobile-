@@ -96,65 +96,9 @@ footer p{color:var(--muted);font-size:13px;margin-top:8px}
 <h2>ANK Smart Diagnostic Assistant</h2>
 <p>Describe your vehicle problem to receive basic troubleshooting guidance.</p>
 </div>
-
-<div class="form-card">
-<label>Vehicle Make</label>
-<input id="make" placeholder="Example: Toyota">
-
-<label>Vehicle Model</label>
-<input id="model" placeholder="Example: Corolla">
-
-<label>Manufacturing Year</label>
-<input id="year" type="number" placeholder="Example: 2008">
-
-<label>Problem Category</label>
-<select id="problem">
-<option value="">Select a problem</option>
-<option value="engine">Engine not starting</option>
-<option value="overheating">Engine overheating</option>
-<option value="battery">Battery problems</option>
-<option value="brakes">Brake problems</option>
-<option value="smoke">Excessive exhaust smoke</option>
-<option value="noise">Unusual engine noise</option>
-<option value="power">Loss of engine power</option>
-</select>
-
-<label>Describe the Symptoms</label>
-<textarea id="details" placeholder="Describe what happens when you start or drive your vehicle..."></textarea>
-
-<button class="button full" onclick="diagnose()">Analyse Vehicle Problem</button>
-
-<div class="result" id="result">
-<h3>Diagnostic Guidance</h3>
-<div id="answer"></div>
-</div>
-
-<p style="font-size:12px;color:#a5b9ac;margin-top:18px">
-Note: This is a basic educational troubleshooting tool, not a professional vehicle diagnostic scanner. Always confirm faults through proper inspection.
-</p>
-</div>
-</div>
-</section>
-
-<section class="container" id="about">
-<div class="heading">
-<h2>About ANK AutoMind AI</h2>
-</div>
-<div class="about">
-<p>ANK AutoMind AI is an automotive technology project designed to make vehicle knowledge, troubleshooting and maintenance guidance more accessible.</p>
-<p style="margin-top:15px">Our vision is to connect automotive knowledge with intelligent technology to help drivers and mechanics understand vehicle problems.</p>
-</div>
-</section>
-
-<footer>
-<h3>ANK AutoMind AI</h3>
-<p>Your Intelligent Automotive Assistant</p>
-<p>Innovation • Automotive Knowledge • Technology</p>
-<p>© 2026 ANK AutoMind AI. All Rights Reserved.</p>
-</footer>
-
 <script>
 function diagnose(){
+
 const make=document.getElementById("make").value.trim();
 const model=document.getElementById("model").value.trim();
 const year=document.getElementById("year").value.trim();
@@ -166,62 +110,219 @@ alert("Please enter your vehicle make, model and problem category.");
 return;
 }
 
+function safe(text){
+return String(text).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+const symptoms=details.toLowerCase();
+
+const fire=/fire|flame|burning|burnt|burned/.test(symptoms);
+
+const front=/front|headlight|head lamp|front light|bonnet|engine bay/.test(symptoms);
+
+const lightFailure=/(lights?|headlights?).{0,45}(didn't|did not|not working|failed|off|won't)/.test(symptoms);
+
+const electrical=/electrical|electric|wiring|short circuit/.test(symptoms);
+
+const overheating=problem==="overheating"||
+/overheat|overheating|engine got hot/.test(symptoms);
+
+let html="";
+
+if(fire && (front || lightFailure || electrical)){
+
+html+=`
+<h3 style="color:#ff6b6b">URGENT: FRONT ELECTRICAL FAULT</h3>
+
+<p><strong>Primary concern:</strong>
+Possible electrical short circuit or overheating
+of the front wiring system.</p>
+
+<p><strong>Symptoms identified:</strong></p>
+
+<ul>
+<li>Fire or burning around the front lighting area.</li>
+<li>Front electrical components affected.</li>
+<li>Headlights not operating.</li>
+${overheating?'<li>Engine overheating.</li>':''}
+</ul>
+
+<h3>Possible Primary Causes</h3>
+
+<ul>
+<li>Short circuit in the front wiring harness.</li>
+<li>Damaged or melted electrical insulation.</li>
+<li>Damaged headlight wiring and connectors.</li>
+<li>Blown main fuse or damaged electrical relay.</li>
+</ul>
+
+<h3>Connected Fault Investigation</h3>
+
+<p>The electrical fire may have damaged wiring
+or electrical circuits supplying the radiator
+cooling fan.</p>
+
+<p>If the cooling fan circuit has been affected,
+the fan may stop operating, potentially causing
+the engine to overheat.</p>
+
+<p><strong>However:</strong> This connection must
+be confirmed through physical inspection.
+The overheating could also have an independent
+cooling-system cause.</p>
+
+<h3>Recommended Professional Inspection</h3>
+
+<ol>
+<li>Inspect the damaged front wiring harness.</li>
+<li>Check headlight fuses, relays and connectors.</li>
+<li>Test radiator cooling fan operation and its electrical supply.</li>
+<li>Inspect the coolant system, radiator and thermostat.</li>
+<li>Check the water pump and possible coolant leaks.</li>
+</ol>
+
+<div style="border:1px solid #ff6b6b;padding:15px;margin-top:15px;border-radius:8px">
+
+<h3 style="color:#ff6b6b">SAFETY WARNING</h3>
+
+<p>Do not restart or drive this vehicle.</p>
+
+<p>If fire or smoke is still present, move away
+and contact emergency services. Do not touch
+damaged wiring or attempt to inspect an active fire.</p>
+
+<p>Arrange professional electrical and mechanical
+inspection and have the vehicle towed.</p>
+
+</div>
+`;
+
+}else{
+
 const guidance={
 engine:{
 title:"Engine Not Starting",
-causes:["Weak or discharged battery","Loose battery connections","Starter motor or relay fault","Fuel delivery or ignition problem"],
-action:"Check battery voltage and connections first. If the starter turns normally, further fuel and ignition checks may be needed."
+causes:[
+"Weak or discharged battery",
+"Loose battery connections",
+"Starter motor or relay fault",
+"Fuel delivery or ignition problem"
+],
+action:"Check battery voltage and connections first. Further fuel and ignition checks may be needed."
 },
+
 overheating:{
 title:"Engine Overheating",
-causes:["Low coolant level","Cooling fan not operating","Thermostat fault","Radiator blockage or water pump problem"],
-action:"Stop driving if the engine overheats. Never open a hot radiator cap. Allow the engine to cool before inspection."
+causes:[
+"Low coolant level",
+"Cooling fan not operating",
+"Thermostat fault",
+"Radiator blockage or water pump problem"
+],
+action:"Stop driving if the engine overheats. Never open a hot radiator cap."
 },
+
 battery:{
 title:"Battery Problems",
-causes:["Weak battery","Alternator charging fault","Loose or corroded terminals","Parasitic electrical drain"],
+causes:[
+"Weak battery",
+"Alternator charging fault",
+"Loose or corroded terminals",
+"Parasitic electrical drain"
+],
 action:"Inspect battery terminals and have the battery and charging system tested."
 },
+
 brakes:{
 title:"Brake Problems",
-causes:["Worn brake pads","Low brake fluid","Hydraulic leak","Air in brake lines"],
-action:"Do not continue driving if braking performance is reduced. Arrange an immediate brake inspection."
+causes:[
+"Worn brake pads",
+"Low brake fluid",
+"Hydraulic leak",
+"Air in brake lines"
+],
+action:"Do not continue driving if braking performance is reduced. Arrange immediate inspection."
 },
+
 smoke:{
 title:"Excessive Exhaust Smoke",
-causes:["Oil entering combustion chamber","Fuel mixture too rich","Coolant entering cylinders","Normal condensation in some conditions"],
-action:"Observe smoke colour and coolant and oil levels. A professional inspection is recommended."
+causes:[
+"Oil entering combustion chamber",
+"Fuel mixture too rich",
+"Coolant entering cylinders",
+"Normal condensation"
+],
+action:"Observe smoke colour and inspect oil and coolant levels."
 },
+
 noise:{
 title:"Unusual Engine Noise",
-causes:["Low engine oil","Loose belts or components","Worn bearings","Valve train problems"],
-action:"Check engine oil level. Stop the engine if knocking is severe and arrange an inspection."
+causes:[
+"Low engine oil",
+"Loose belts or components",
+"Worn bearings",
+"Valve train problems"
+],
+action:"Check engine oil level. Stop the engine if knocking is severe."
 },
+
 power:{
 title:"Loss of Engine Power",
-causes:["Blocked air filter","Fuel delivery restriction","Ignition system fault","Exhaust restriction"],
-action:"Inspect the air filter and check for warning lights. Further engine diagnostics may be required."
+causes:[
+"Blocked air filter",
+"Fuel delivery restriction",
+"Ignition system fault",
+"Exhaust restriction"
+],
+action:"Inspect the air filter and check for warning lights."
 }
 };
 
 const item=guidance[problem];
-let html="<p><strong>Vehicle:</strong> "+make+" "+model+" ("+(year||"Year not supplied")+")</p>";
-html+="<p><strong>Possible causes:</strong></p><ul>";
 
-item.causes.forEach(c=>html+="<li>"+c+"</li>");
+html=`
+<h3>${item.title}</h3>
+<p><strong>Vehicle:</strong>
+${safe(make)} ${safe(model)}
+(${safe(year||"Year not supplied")})</p>
 
-html+="</ul><p><strong>Recommended checks:</strong> "+item.action+"</p>";
+<p><strong>Possible causes:</strong></p>
+<ul>
+${item.causes.map(c=>"<li>"+safe(c)+"</li>").join("")}
+</ul>
+
+<p><strong>Recommended checks:</strong>
+${safe(item.action)}</p>
+`;
 
 if(details){
-html+="<p><strong>Additional symptoms:</strong> "+details.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+"</p>";
+html+="<p><strong>Additional symptoms:</strong> "+
+safe(details)+"</p>";
 }
 
-html+="<p><strong>Important:</strong> These are possible causes, not a confirmed diagnosis.</p>";
+html+=`
+<p><strong>Important:</strong>
+These are possible causes, not a confirmed diagnosis.</p>
+`;
+}
 
 document.getElementById("answer").innerHTML=html;
+
 document.getElementById("result").style.display="block";
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+
 }
-</script>
+  </script>
 
 </body>
 </html>
